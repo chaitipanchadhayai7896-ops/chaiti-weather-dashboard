@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyPulse — Live Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="weather-app" aria-labelledby="app-title">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Project 04</p>
+        <h1 id="app-title">Live Weather Dashboard</h1>
+        <p class="subtitle">Real-time city weather and 5-day forecast powered by Open-Meteo.</p>
+      </div>
+      <div class="unit-toggle" role="group" aria-label="Temperature unit">
+        <button type="button" class="unit-btn is-active" data-unit="c" aria-pressed="true">°C</button>
+        <button type="button" class="unit-btn" data-unit="f" aria-pressed="false">°F</button>
+      </div>
+    </header>
+
+    <form id="search-form" class="search-form" autocomplete="off" novalidate>
+      <label for="city-input" class="visually-hidden">Enter city name</label>
+      <input
+        id="city-input"
+        type="text"
+        placeholder="Search city (e.g., Pune, Kolkata, London)..."
+        maxlength="80"
+        required
+      />
+      <button type="submit" id="search-btn" class="btn-primary">Search</button>
+    </form>
+
+    <div class="quick-cities" aria-label="Quick city shortcuts">
+      <button type="button" class="chip-btn" data-city="Pune">Pune</button>
+      <button type="button" class="chip-btn" data-city="Kolkata">Kolkata</button>
+      <button type="button" class="chip-btn" data-city="London">London</button>
+      <button type="button" class="chip-btn" data-city="Tokyo">Tokyo</button>
+    </div>
+
+    <!-- Status area for Loading, Empty Input, City Not Found, and Network Problem -->
+    <div id="status-area" class="status-area" role="status" aria-live="polite" hidden></div>
+
+    <!-- Empty containers populated dynamically via textContent in app.js -->
+    <section id="current-weather" class="current-card" aria-label="Current weather" hidden></section>
+
+    <section id="forecast-section" class="forecast-section" aria-labelledby="forecast-title" hidden>
+      <h2 id="forecast-title" class="section-title">5-Day Forecast</h2>
+      <div id="forecast-grid" class="forecast-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
